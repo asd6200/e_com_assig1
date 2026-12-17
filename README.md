@@ -126,3 +126,15 @@ A RESTful e-commerce backend built with **Node.js**, **Express**, **MongoDB (Mon
    npm run seed
    npm start
    ```
+
+## Deployment
+
+### Render (`render.yaml`)
+1. Open https://render.com/deploy?repo=https://github.com/asd6200/e_com_assig1
+2. Set `MONGODB_URI` to your Atlas SRV URI (`mongodb+srv://<username>:<password>@cluster0.ihve5ma.mongodb.net/?retryWrites=true&w=majority`).
+3. Render uses `render.yaml` (`npm install`, `npm start`, health check `/health`).
+
+### Vercel (`vercel.json` + `api/index.js`)
+1. Import `https://github.com/asd6200/e_com_assig1` in Vercel (or run `npx vercel --prod`).
+2. Add environment variables: `MONGODB_URI`, `MONGODB_DB_NAME=ecommerce_api`, `JWT_SECRET`, `JWT_EXPIRES_IN=7d`.
+3. `public/` is served directly and `/api/*` + `/health` route through `api/index.js`.

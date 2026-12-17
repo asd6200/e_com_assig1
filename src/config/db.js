@@ -13,7 +13,6 @@ function resolveConnectionOptions(uri) {
       options.dbName = process.env.MONGODB_DB_NAME || 'ecommerce_api';
     }
   } catch {
-    // Fall back to explicit dbName only when configured separately
     if (process.env.MONGODB_DB_NAME) {
       options.dbName = process.env.MONGODB_DB_NAME;
     }
@@ -21,14 +20,31 @@ function resolveConnectionOptions(uri) {
   return options;
 }
 
+const cached = global.__mongooseCache || (global.__mongooseCache = { conn: null, promise: null });
+
 async function connectDB(uri = process.env.MONGODB_URI) {
   if (!uri) {
     throw new Error('MONGODB_URI is not defined in environment variables');
   }
 
-  const options = resolveConnectionOptions(uri);
-  const conn = await mongoose.connect(uri, options);
-  return conn;
+  if (cached.conn && mongoose.connection.readyState === 1) {
+    return cached.conn;
+  }
+
+  if (!cached.promise) {
+    const options = resolveConnectionOptions(uri);
+    cached.promise = mongoose.connect(uri, options).then((conn) => {
+      cached.conn = conn;
+      return conn;
+    });
+  }
+
+  try {
+    return await cached.promise;
+  } catch (err) {
+    cached.promise = null;
+    throw err;
+  }
 }
 
 module.exports = { connectDB, resolveConnectionOptions };
