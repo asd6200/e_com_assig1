@@ -1,0 +1,222 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Copper — E-Commerce Admin &amp; Storefront</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <!-- Auth Gate View -->
+    <div id="auth-screen" class="auth-screen hidden">
+      <div class="auth-card">
+        <div class="auth-brand">
+          <span class="brand-mark">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+              <path d="M4 15c2-4 5-4 8 0s6 4 8 0" stroke-linecap="round" />
+              <path d="M4 9c2-4 5-4 8 0s6 4 8 0" stroke-linecap="round" />
+            </svg>
+          </span>
+          <div>
+            <h1>Copper</h1>
+            <p>E-Commerce Operations &amp; Storefront</p>
+          </div>
+        </div>
+
+        <div class="auth-tabs">
+          <button id="tab-login" class="auth-tab active" type="button">Sign In</button>
+          <button id="tab-register" class="auth-tab" type="button">Create Account</button>
+        </div>
+
+        <form id="login-form" class="auth-form">
+          <label>
+            <span>Email</span>
+            <input id="login-email" type="email" required placeholder="admin@copper.local" />
+          </label>
+          <label>
+            <span>Password</span>
+            <input id="login-password" type="password" required placeholder="••••••••" />
+          </label>
+          <button class="btn btn-primary btn-block" type="submit">Sign In to Copper</button>
+          <div class="demo-creds">
+            <span>Quick demo fill:</span>
+            <button type="button" class="btn-link" id="fill-admin">Admin (Shashwat)</button>
+            <button type="button" class="btn-link" id="fill-customer">Customer (Priya)</button>
+          </div>
+        </form>
+
+        <form id="register-form" class="auth-form hidden">
+          <label>
+            <span>Full Name</span>
+            <input id="reg-name" type="text" required placeholder="Priya Sharma" />
+          </label>
+          <label>
+            <span>Email</span>
+            <input id="reg-email" type="email" required placeholder="you@example.com" />
+          </label>
+          <label>
+            <span>Password</span>
+            <input id="reg-password" type="password" required minlength="6" placeholder="Min. 6 characters" />
+          </label>
+          <button class="btn btn-primary btn-block" type="submit">Register Customer Account</button>
+        </form>
+
+        <p id="auth-error" class="auth-error hidden"></p>
+      </div>
+    </div>
+
+    <!-- Main Copper Shell -->
+    <div id="app-shell" class="app-shell hidden">
+      <!-- Top Header -->
+      <header class="topbar">
+        <div class="topbar-left">
+          <a href="#dashboard" class="brand" id="brand-home">
+            <span class="brand-mark">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2">
+                <path d="M4 15c2-4 5-4 8 0s6 4 8 0" stroke-linecap="round" />
+                <path d="M4 9c2-4 5-4 8 0s6 4 8 0" stroke-linecap="round" />
+              </svg>
+            </span>
+            <span class="brand-name">Copper</span>
+          </a>
+        </div>
+
+        <div class="topbar-center">
+          <span class="breadcrumb-muted">Home</span>
+          <span class="breadcrumb-sep">/</span>
+          <span id="breadcrumb-current" class="breadcrumb-current">Dashboard</span>
+        </div>
+
+        <div class="topbar-right">
+          <button id="topbar-search-btn" class="icon-btn" title="Search products">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="11" cy="11" r="7" />
+              <path d="m20 20-3.5-3.5" stroke-linecap="round" />
+            </svg>
+          </button>
+          <button id="topbar-alerts-btn" class="icon-btn" title="Alerts">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9" />
+              <path d="M13.73 21a2 2 0 0 1-3.46 0" />
+            </svg>
+            <span id="alert-dot" class="alert-dot hidden"></span>
+          </button>
+          <button id="topbar-cart-btn" class="icon-btn cart-btn hidden" title="Shopping Cart">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <circle cx="9" cy="21" r="1" />
+              <circle cx="20" cy="21" r="1" />
+              <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6" />
+            </svg>
+            <span id="cart-badge" class="cart-badge">0</span>
+          </button>
+          <div class="user-chip" id="topbar-user">
+            <span id="topbar-avatar" class="avatar-circle">S</span>
+            <div class="user-meta">
+              <span id="topbar-name" class="user-name">Shashwat</span>
+              <span id="topbar-role" class="user-role">Admin</span>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <div class="workspace">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+          <div class="sidebar-profile">
+            <span id="sidebar-avatar" class="avatar-circle lg">SH</span>
+            <div class="sidebar-profile-info">
+              <div id="sidebar-name" class="sidebar-name">Shashwat</div>
+              <span id="sidebar-role-badge" class="role-pill">ADMIN</span>
+            </div>
+          </div>
+
+          <nav id="sidebar-nav" class="sidebar-nav"></nav>
+
+          <div class="sidebar-footer">
+            <button type="button" class="nav-item" data-view="help">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <circle cx="12" cy="12" r="10" />
+                <path d="M9.09 9a3 3 0 0 1 5.83 1c0 2-3 3-3 3" />
+                <circle cx="12" cy="17" r="0.6" fill="currentColor" />
+              </svg>
+              <span>Help &amp; Docs</span>
+            </button>
+            <button type="button" id="logout-btn" class="nav-item logout-item">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8">
+                <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                <polyline points="16 17 21 12 16 7" />
+                <line x1="21" y1="12" x2="9" y2="12" />
+              </svg>
+              <span>Logout</span>
+            </button>
+          </div>
+        </aside>
+
+        <!-- Dynamic View Canvas -->
+        <main id="main-content" class="main-content"></main>
+      </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div id="product-modal" class="modal-backdrop hidden">
+      <div class="modal">
+        <div class="modal-header">
+          <h3 id="product-modal-title">Add New Product</h3>
+          <button type="button" class="modal-close" id="close-product-modal">&times;</button>
+        </div>
+        <form id="product-form" class="modal-form">
+          <input type="hidden" id="prod-id" />
+          <div class="form-grid">
+            <label>
+              <span>Product Name *</span>
+              <input id="prod-name" type="text" required placeholder="Wireless Earbuds" />
+            </label>
+            <label>
+              <span>SKU</span>
+              <input id="prod-sku" type="text" placeholder="SKU-0099" />
+            </label>
+            <label>
+              <span>Category *</span>
+              <input id="prod-category" type="text" required placeholder="Audio" />
+            </label>
+            <label>
+              <span>Price (₹) *</span>
+              <input id="prod-price" type="number" min="0" step="0.01" required placeholder="1299" />
+            </label>
+            <label>
+              <span>Stock *</span>
+              <input id="prod-stock" type="number" min="0" step="1" required placeholder="25" />
+            </label>
+            <label>
+              <span>Image URL *</span>
+              <input
+                id="prod-image"
+                type="url"
+                required
+                placeholder="https://images.unsplash.com/..."
+              />
+            </label>
+          </div>
+          <label>
+            <span>Description *</span>
+            <textarea
+              id="prod-description"
+              rows="3"
+              required
+              placeholder="Detailed product description..."
+            ></textarea>
+          </label>
+          <div class="modal-actions">
+            <button type="button" class="btn btn-secondary" id="cancel-product-modal">Cancel</button>
+            <button type="submit" class="btn btn-primary" id="save-product-btn">Save Product</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="/app.js"></script>
+  </body>
+</html>
